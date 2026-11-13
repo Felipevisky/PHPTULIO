@@ -15,7 +15,9 @@
         echo "<p>nome: " . $nome . "</p>";
         echo "<p>idade: " . $idade . "</p>";
         echo "<p>cidade: " . $cidade . "</p>";
-        echo "estudando: " . $estudando . "</p>";
+        echo "<p>estudando: ";
+        var_dump($estudando);
+        echo "</p>"
     ?>
 
 
