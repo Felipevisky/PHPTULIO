@@ -16,7 +16,7 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<title>calculo</title>
+	<title>calculos</title>
 </head>
 <body>
     <?php
