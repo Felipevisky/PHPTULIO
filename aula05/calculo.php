@@ -3,6 +3,7 @@
     $num2 = 7;
     $num3 = 8;
 
+
     $media = ($num1 + $num2 + $num3) / 3;
 
     $soma = $num1 + $num2;
