@@ -69,7 +69,9 @@ function nomesAdultos(p) {
 }
 // Recebe [{preco, qtd}] e retorna a soma de preco*qtd (reduce).
 function totalCarrinho(i) {
-
+  let multi = i.map((preco, qtd) => preco*qtd)
+  const soma = multi.reduce((acumulador, numero) => acumulador + numero, 0)
+  return soma
 }
 // Retorna NOVO array ordenado do mais caro ao mais barato, sem alterar o original.
 function ordenarPorPreco(p) {}
