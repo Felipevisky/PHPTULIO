@@ -21,7 +21,7 @@ function classificarNota(n) {
 }
 // Soma os inteiros de 1 até n usando um laço. somar Ate(4) -> 10
 function somarAte(n) {
-  let soma;
+  let soma = 0;
   for (let i = 1; i <= n; i++) {
     soma = soma + i;
   }
@@ -29,10 +29,10 @@ function somarAte(n) {
 }
 // Conta as vogais (maiúsculas ou minúsculas) do texto. contarVogais("Banana") -> 3
 function contarVogais(t) {
-  t.toUpperCase();
+  let palavra = t.toUpperCase();
   let vogais = ["A", "E", "I", "O", "U"];
   let numVogais = 0;
-  for (const letra of t) {
+  for (const letra of palavra) {
     if (vogais.includes(letra)) {
       numVogais++;
     }
@@ -42,7 +42,7 @@ function contarVogais(t) {
 // Retorna o maior número do array SEM usar Math.max. Array vazio -> undefined
 function maiorDoArray(a) {
   if (a.length != 0) {
-    let maiorNum = 0;
+    let maiorNum = a[0];
     for (const numero of a) {
       if (numero > maiorNum) {
         maiorNum = numero;
@@ -63,10 +63,14 @@ function criarContador() {
 }
 // Recebe [{nome, idade}] e retorna só os nomes de quem tem 18 anos ou mais (filter + map).
 function nomesAdultos(p) {
-  p.filter()
+  adultos = p.filter((pessoa) => pessoa.idade >= 18);
+  listaNomes = adultos.map(adulto => adulto.nome)
+  return listaNomes;
 }
 // Recebe [{preco, qtd}] e retorna a soma de preco*qtd (reduce).
-function totalCarrinho(i) {}
+function totalCarrinho(i) {
+
+}
 // Retorna NOVO array ordenado do mais caro ao mais barato, sem alterar o original.
 function ordenarPorPreco(p) {}
 // Retorna novo array sem repetições, mantendo a ordem. [1,2,2,3] -> [1,2,3]
