@@ -63,24 +63,46 @@ function criarContador() {
 }
 // Recebe [{nome, idade}] e retorna só os nomes de quem tem 18 anos ou mais (filter + map).
 function nomesAdultos(p) {
-  adultos = p.filter((pessoa) => pessoa.idade >= 18);
-  listaNomes = adultos.map(adulto => adulto.nome)
+  let adultos = p.filter((pessoa) => pessoa.idade >= 18);
+  let listaNomes = adultos.map((adulto) => adulto.nome);
   return listaNomes;
 }
 // Recebe [{preco, qtd}] e retorna a soma de preco*qtd (reduce).
 function totalCarrinho(i) {
-  let multi = i.map((preco, qtd) => preco*qtd)
-  const soma = multi.reduce((acumulador, numero) => acumulador + numero, 0)
-  return soma
+  let multi = i.map((item) => item.preco * item.qtd);
+  let soma = multi.reduce((acumulador, atual) => acumulador + atual, 0);
+  return soma;
 }
 // Retorna NOVO array ordenado do mais caro ao mais barato, sem alterar o original.
-function ordenarPorPreco(p) {}
+function ordenarPorPreco(p) {
+  return p.toSorted((a, b) => b.preco - a.preco);
+}
 // Retorna novo array sem repetições, mantendo a ordem. [1,2,2,3] -> [1,2,3]
-function removerDuplicados(a) {}
+function removerDuplicados(a) {
+  return a.filter((numero, indice) => a.indexOf(numero) === indice);
+}
 // Recebe [{nome, categoria}] e retorna {categoria: [nomes]}.
-function agruparPorCategoria(p) {}
+function agruparPorCategoria(p) {
+  lista = {};
+
+  for (const { nome, categoria } of p) {
+    if (!lista[categoria]) {
+      lista[categoria] = [];
+    }
+    lista[categoria].push(nome);
+  }
+
+  return lista;
+}
 // Converte texto JSON em objeto. Se o JSON for inválido, retorna null (try/catch).
-function lerConfig(t) {}
+function lerConfig(t) {
+  try {
+    const objeto = JSON.parse(t);
+    return objeto;
+  } catch {
+    return null;
+  }
+}
 module.exports = {
   parOuImpar,
   classificarNota,
